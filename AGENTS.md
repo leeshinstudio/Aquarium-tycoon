@@ -6,7 +6,7 @@
 ## 작업 원칙
 - 기존 `chess-kingdom` 및 `blacksmith-tycoon` 저장소와 무관한 신규 프로젝트다. 다른 저장소를 수정하지 말 것.
 - 정적 웹 배포를 유지. 현재 의존성 없는 HTML/CSS/JS + Canvas 2D. 모바일 터치, 데스크톱 마우스, 가로 및 세로 화면을 지원할 것. 필요하다면 장기적으로 렌더러와 시뮬레이션을 분리해 TypeScript/게임 라이브러리로 점진 이관하되, 무단 전면 리셋 금지.
-- `src/engine.js`는 시뮬레이션/데이터, `src/ui.js`는 UI·렌더링, `src/style.css`는 CSS, `src/template.html`은 HTML 템플릿이다. `node build.cjs`로 최종 단일 파일 `index.html`을 재생성한다. `node --test tests/engine.test.cjs`를 실행한다.
+- 2026-12-13 인수인계 기준, 배포본은 루트의 단일 `index.html` v0.2이다. 분리 소스/빌드/테스트 파일은 저장소에서 존재 여부를 먼저 확인하고, 없으면 현행 HTML에서 추출해 생성한다. 과거 ZIP 또는 v0.1 코드로 덮어쓰지 않는다. `CODEX_HANDOFF.md`를 최신 작업 명세로 우선 읽고, `GAME_DESIGN.md`는 전체 기획 참고로 사용한다.
 - 기존 세이브 포맷을 유지하거나 migration 작성. 이용자가 직접 초기화하지 않는 한 혈통·기록·자산을 삭제하지 말 것. 저장은 로컬 기반으로 시작; 클라우드/랭킹/광고는 사용자의 별도 요청 전 추가 금지.
 - 외부 게임의 그래픽/상표/리소스 무단 복제 금지. 레퍼런스는 주타이쿤의 건물 자유 배치와 고양이 마법학교의 부드럽고 아기자기한 실내 아이소메트릭 구성. 원본 창작 픽셀아트 또는 직접 제작/라이선스 검증 자산 사용.
 - 실제 수족관 사육 정보와 게임 규칙을 구분. 가격, 수명, 성장, 돌연변이 확률은 밸런싱 수치이지 실생활 사육 조언이 아니다. 불확실한 실제 생물학적 특성은 검증 후 반영. 흰색과 알비노는 구분하고 종별 유전 특성 설계. 희귀하다고 모든 생물이 더 약하다는 일반화 금지.
@@ -17,4 +17,4 @@
 자세한 명세와 수용 기준은 `GAME_DESIGN.md` 참조. 현재 프로토타입을 먼저 점검하고 P0부터 구현·테스트한 후 P1/P2로 진행한다. 사용자가 중요하게 여기는 것은 그래픽 품질과 조작감이다. UI 버튼만 늘리고 게임 화면을 소홀히 하지 말 것.
 
 ## 배포 검수
-`node --check src/engine.js`, `node --check src/ui.js`, `node --test tests/engine.test.cjs`, `node build.cjs`. Chrome/Android 또는 Playwright로 새 게임, 시간, 출산, 판매, 구매, 저장/재로딩, 장비, 물고기 터치, 힐링, 멀티터치, 이벤트, 확장을 테스트. 실제 GitHub Pages URL을 HTTP 응답과 스크린샷으로 확인 후 링크 제공. GitHub Pages 설정이 필요한 경우 정확한 남은 사용자 조치를 안내. 아직 호스팅되지 않은 주소를 실플레이 링크라고 표현하지 않는다.
+소스 분리 및 테스트 환경을 갖춘 후 `node --check src/engine.js`, `node --check src/ui.js`, `node --test tests/engine.test.cjs`, `node build.cjs` 또는 새 구조의 동등한 검수 명령을 실행한다. Chrome/Android 또는 Playwright로 새 게임, 시간, 출산, 판매, 구매, 저장/재로딩, 장비, 물고기 터치, 힐링, 멀티터치, 이벤트, 확장을 테스트. 실제 GitHub Pages URL을 HTTP 응답과 스크린샷으로 확인 후 링크 제공. GitHub Pages 설정이 필요한 경우 정확한 남은 사용자 조치를 안내. 아직 호스팅되지 않은 주소를 실플레이 링크라고 표현하지 않는다.
